@@ -1,0 +1,9 @@
+LIBRARY qccium8994.dll
+EXPORTS
+    qmi_client_get_service_list
+    qmi_client_init
+    qmi_client_message_decode
+    qmi_client_notifier_init
+    qmi_client_register_error_cb
+    qmi_client_release
+    qmi_client_send_msg_sync

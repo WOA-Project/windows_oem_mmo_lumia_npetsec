@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{3F7B2C1A-8E45-4D19-B6A2-5C0E9D4F7A13}</ProjectGuid>
+    <RootNamespace>npetsec</RootNamespace>
+    <WindowsSDKDesktopARM64Support>true</WindowsSDKDesktopARM64Support>
+    <WindowsTargetPlatformVersion>10.0.16299.0</WindowsTargetPlatformVersion>
+    <EwdkRoot Condition="'$(EwdkRoot)' == ''">E:\</EwdkRoot>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v141</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)build\$(Platform)\$(Configuration)\npetsec\</OutDir>
+    <IntDir>$(OutDir)obj\</IntDir>
+    <TargetName>npetsec</TargetName>
+    <LinkIncremental Condition="'$(Configuration)'=='Release'">false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(EwdkRoot)Program Files\Microsoft Visual Studio\2017\BuildTools\VC\Tools\MSVC\14.13.26128\include;$(WindowsSdkDir)Include\$(WindowsTargetPlatformVersion)\ucrt;$(WindowsSdkDir)Include\$(WindowsTargetPlatformVersion)\shared;$(WindowsSdkDir)Include\$(WindowsTargetPlatformVersion)\um;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0A00;NPETSEC_STATIC_IMPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>$(ProjectDir)defs\npetsec.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(EwdkRoot)Program Files\Microsoft Visual Studio\2017\BuildTools\VC\Tools\MSVC\14.13.26128\lib\arm64;$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\ucrt\arm64;$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\um\arm64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(IntDir)qccium8994.lib;onecore.lib;bcrypt.lib</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>kernel32.lib;advapi32.lib;user32.lib</IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="defs\npetsec.def" />
+    <None Include="rpc\nv_updater.idl" />
+    <None Include="include\authorization_policy.inc" />
+    <None Include="include\dpp_items.inc" />
+    <None Include="include\dpp_policy.inc" />
+    <None Include="include\driver_commands.inc" />
+    <None Include="include\production_flags.inc" />
+    <None Include="include\secure_policies.inc" />
+    <None Include="include\security_log_paths.inc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ased.cpp" />
+    <ClCompile Include="src\authorization.cpp" />
+    <ClCompile Include="src\battery.cpp" />
+    <ClCompile Include="src\cert.cpp" />
+    <ClCompile Include="src\chip_control.cpp" />
+    <ClCompile Include="src\commands.cpp" />
+    <ClCompile Include="src\crypto_hash.cpp" />
+    <ClCompile Include="src\crypto_test.cpp" />
+    <ClCompile Include="src\devcert.cpp" />
+    <ClCompile Include="src\diagnostic_teardown.cpp" />
+    <ClCompile Include="src\dll_main.cpp" />
+    <ClCompile Include="src\dpp.cpp" />
+    <ClCompile Include="src\dpp_initialize.cpp" />
+    <ClCompile Include="src\driver_channel.cpp" />
+    <ClCompile Include="src\elevation.cpp" />
+    <ClCompile Include="src\file_services.cpp" />
+    <ClCompile Include="src\item_policy.cpp" />
+    <ClCompile Include="src\lifecycle.cpp" />
+    <ClCompile Include="src\mirrorlink.cpp" />
+    <ClCompile Include="src\npc.cpp" />
+    <ClCompile Include="src\nv_updater.cpp" />
+    <ClCompile Include="src\nv_updater_c.c" />
+    <ClCompile Include="src\nvi.cpp" />
+    <ClCompile Include="src\obc.cpp" />
+    <ClCompile Include="src\otp.cpp" />
+    <ClCompile Include="src\partition.cpp" />
+    <ClCompile Include="src\platform_queries.cpp" />
+    <ClCompile Include="src\production_data.cpp" />
+    <ClCompile Include="src\production_flags.cpp" />
+    <ClCompile Include="src\qc_cdma.cpp" />
+    <ClCompile Include="src\qc_diag.cpp" />
+    <ClCompile Include="src\qc_diag_fs.cpp" />
+    <ClCompile Include="src\qc_efs.cpp" />
+    <ClCompile Include="src\qc_nv.cpp" />
+    <ClCompile Include="src\qc_ssd.cpp" />
+    <ClCompile Include="src\qc_tz.cpp" />
+    <ClCompile Include="src\qmi_client.cpp" />
+    <ClCompile Include="src\qmi_uim_service.cpp" />
+    <ClCompile Include="src\rdc.cpp" />
+    <ClCompile Include="src\reboot.cpp" />
+    <ClCompile Include="src\reg.cpp" />
+    <ClCompile Include="src\runtime.cpp" />
+    <ClCompile Include="src\secured_state.cpp" />
+    <ClCompile Include="src\security_logs.cpp" />
+    <ClCompile Include="src\security_mode.cpp" />
+    <ClCompile Include="src\self_test.cpp" />
+    <ClCompile Include="src\service_tags.cpp" />
+    <ClCompile Include="src\sim_iccid.cpp" />
+    <ClCompile Include="src\simlock_remote.cpp" />
+    <ClCompile Include="src\ssd.cpp" />
+    <ClCompile Include="src\superdongle.cpp" />
+    <ClCompile Include="src\swd.cpp" />
+    <ClCompile Include="src\terminal_response.cpp" />
+    <ClCompile Include="src\uefi_certs.cpp" />
+    <ClCompile Include="src\utilities.cpp" />
+    <ClCompile Include="src\version_stamp.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\ased_internal.h" />
+    <ClInclude Include="include\crypto_hash.h" />
+    <ClInclude Include="include\devcert.h" />
+    <ClInclude Include="include\dpp_initialize.h" />
+    <ClInclude Include="include\dpp_internal.h" />
+    <ClInclude Include="include\driver_api.h" />
+    <ClInclude Include="include\item_policy.h" />
+    <ClInclude Include="include\lifecycle_internal.h" />
+    <ClInclude Include="include\npetsec.h" />
+    <ClInclude Include="include\nv_updater.h" />
+    <ClInclude Include="include\nv_updater_api.h" />
+    <ClInclude Include="include\platform_api.h" />
+    <ClInclude Include="include\production_flags.h" />
+    <ClInclude Include="include\qc_diag.h" />
+    <ClInclude Include="include\qc_tz.h" />
+    <ClInclude Include="include\qmi_client.h" />
+    <ClInclude Include="include\reboot_api.h" />
+    <ClInclude Include="include\recovery_internal.h" />
+    <ClInclude Include="include\sec_constants.h" />
+    <ClInclude Include="include\secured_state.h" />
+    <ClInclude Include="include\ssd.h" />
+  </ItemGroup>
+  <!-- Import libraries of the phone DLLs that the original also imports statically. -->
+  <Target Name="GenerateImportLibraries" BeforeTargets="Link">
+    <Exec Command="lib.exe /nologo /machine:arm64 &quot;/def:$(ProjectDir)defs\qccium8994.def&quot; &quot;/out:$(IntDir)qccium8994.lib&quot;" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,43 @@
+//
+// nv_updater.idl
+//
+// Client side of the NV updater RPC interface used by
+// NPETSEC_ExecuteNvUpdater (ncalrpc, dynamic endpoint).  Reconstructed from
+// the original MIDL tables: compiled with /env arm32 /protocol dce /Oicf
+// this file reproduces the procedure format string at 0x10047202 and the
+// type format string at 0x10047346 byte for byte (MIDL 8.01, stub version
+// 0x60001).  Only opnums 5 and 6 are called; the names and the enum are
+// reconstruction labels (the image carries no RPC names).
+//
+
+import "wtypes.idl";
+
+[
+    uuid(D22BCB3F-BB90-4131-834E-3FD1C9A8C3E7),
+    version(1.0)
+]
+interface NvUpdater
+{
+    //
+    // Transmitted as FC_ENUM16; no values are known.
+    //
+
+    typedef enum _NV_UPDATER_VALUE {
+        NvUpdaterValue0 = 0
+    } NV_UPDATER_VALUE;
+
+    error_status_t NvUpdaterOpnum0([in] handle_t binding);
+    error_status_t NvUpdaterOpnum1([in] handle_t binding, [in] long value);
+    error_status_t NvUpdaterOpnum2([in] handle_t binding, [in] long value0, [in] long value1,
+                                   [in] NV_UPDATER_VALUE value2);
+    error_status_t NvUpdaterOpnum3([in] handle_t binding, [in, out] long *value0,
+                                   [in, out] NV_UPDATER_VALUE *value1);
+    error_status_t NvUpdaterOpnum4([in] handle_t binding, [in, out] NV_UPDATER_VALUE *value);
+
+    //
+    // ExecuteNvUpdater task 0 and task 1.
+    //
+
+    error_status_t NvUpdaterOpnum5([in] handle_t binding);
+    error_status_t NvUpdaterOpnum6([in] handle_t binding);
+}
